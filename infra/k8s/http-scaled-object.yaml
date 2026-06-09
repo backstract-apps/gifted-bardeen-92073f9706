@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: gifted-bardeen-92073f9706-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-24186b-coll-349ccbefe331456dbe7725614a25b9c9/ # e.g. /infallible-naveen-... gifted-bardeen-92073f9706/
+  scaleTargetRef:
+    name: gifted-bardeen-92073f9706-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: gifted-bardeen-92073f9706-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

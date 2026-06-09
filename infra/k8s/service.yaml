@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gifted-bardeen-92073f9706-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: gifted-bardeen-92073f9706
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
